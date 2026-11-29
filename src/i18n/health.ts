@@ -1,0 +1,236 @@
+// Text for the health features. Navigation, safety and consent wording is translated;
+// the remaining health wording stays English until a health professional has validated
+// translations, and those screens say so (see HealthLanguageNote).
+import { useI18n } from '.';
+
+const en = {
+  tabs: { companion: 'Companion', health: 'Health' },
+  safety: {
+    call: 'Call 912',
+    line: 'Seriously ill or getting worse? Call 912 or go to care now.',
+    english: '',
+  },
+  consent: {
+    title: 'Your health information, your choice',
+    store: 'Save my household health information',
+    storeText: 'Needed for reports, check-ins and follow-up reminders. No names or notes are saved. You can delete it all at any time.',
+    share: 'Share it with health authorities',
+    shareText:
+      'Optional. Totals by area are shown, with small numbers hidden. Authorised staff can also see your reports under a random code, without your name, contact or trap.',
+    adult: 'Only report for other people in your household if they agree, or you are their parent or guardian.',
+  },
+  common: {
+    selfReported: 'Self-reported',
+    demo: 'Demonstration data, not real measurements',
+    yes: 'Yes',
+    no: 'No',
+    unknown: "I don't know",
+    today: 'Today',
+    yesterday: 'Yesterday',
+    datePlaceholder: 'YYYY-MM-DD',
+    save: 'Save',
+    open: 'Open',
+    none: 'Not recorded',
+  },
+  classification: {
+    SUSPECTED: 'Suspected',
+    TEST_CONFIRMED: 'Reported test-confirmed',
+    UNVERIFIED: 'Unverified',
+    TESTED_NEGATIVE: 'Tested negative',
+  },
+  basis: { SYMPTOMS: 'Symptoms only', PROVIDER: 'Told by a health worker', TEST: 'Had a test' },
+  test: { NOT_TESTED: 'Not tested', AWAITING: 'Waiting for result', POSITIVE: 'Positive', NEGATIVE: 'Negative', UNKNOWN: "Don't know" },
+  progress: { OPEN: 'About the same', IMPROVING: 'Getting better', RECOVERED: 'Recovered', CLOSED: 'Closed' },
+  hub: {
+    title: 'Household health',
+    start: 'Set up household health',
+    startText: 'Report illness, check in each week and get follow-up reminders. Nothing is saved until you agree.',
+    report: 'Report an illness or result',
+    checkIn: 'Weekly check-in',
+    due: 'Due',
+    learn: 'Diseases and prevention',
+    care: 'Care Connect',
+    privacy: 'Consent and privacy',
+    reports: 'My reports',
+    noReports: 'No reports yet',
+    noReportsText: 'Reports you save appear here, with their follow-up.',
+    followUp: 'Follow-up due',
+  },
+  setup: {
+    area: 'Your area',
+    size: 'People in your household',
+    saved: 'Saved',
+    erase: 'Delete all my health information',
+    eraseTitle: 'Delete all health information?',
+    eraseText:
+      'Your household record, reports, check-ins and consent history are permanently deleted. Totals already in generated reports cannot identify you and remain.',
+    cancel: 'Cancel',
+    confirm: 'Delete',
+  },
+  checkIn: {
+    title: 'Weekly check-in',
+    anyone: 'Has anyone in your household felt ill since your last check-in?',
+    thanks: 'Check-in saved',
+    thanksWell: 'Thank you. We will ask again in a week.',
+    thanksIll: 'Please see a health worker. You can also add a report so we can follow up with you.',
+    addReport: 'Add a report',
+    done: 'Done',
+  },
+  report: {
+    title: 'Health report',
+    disease: 'Which disease is suspected or was reported to you?',
+    diseaseHint: 'Choosing one is not a diagnosis.',
+    basis: 'What is this based on?',
+    people: 'How many people?',
+    symptoms: 'Symptoms',
+    onset: 'When did it start? (optional)',
+    visited: 'Visited a health worker?',
+    result: 'Test result',
+    testType: 'Type of test',
+    testDate: 'Date of the test',
+    confirmHint: 'A positive result counts as reported test-confirmed only with the test type and date.',
+    progress: 'How are they now?',
+    reported: 'Reported',
+    next: 'Next follow-up',
+    history: 'Updates',
+    viaApp: 'Updated in the app',
+    viaCompanion: 'Updated with the companion',
+    update: 'Save update',
+    remove: 'Delete report',
+    removeText: 'This report and its follow-up history are permanently deleted.',
+  },
+  learn: {
+    title: 'Diseases and prevention',
+    intro: 'Traps and symptoms cannot identify or confirm any of these diseases.',
+    awareness: 'Awareness and reporting',
+    full: 'Fully supported',
+    symptoms: 'Common symptoms',
+    urgent: 'Get care immediately for',
+    prevention: 'Prevention',
+    care: 'Getting care',
+    mosquitoes: 'About the mosquitoes',
+    source: 'Source',
+    unvalidated: 'Not yet reviewed by a health professional.',
+  },
+  care: {
+    title: 'Care Connect',
+    none: 'No verified facilities listed yet',
+    noneText: 'We list a facility only after its details are checked. You can still search the map.',
+    near: 'Distances are from the centre of {area}, not your home.',
+    search: 'Search the map for health facilities',
+    searchNote: 'Map results come from Google Maps and are not verified by MosqAI.',
+    directions: 'Directions',
+    map: 'View on map',
+    call: 'Call',
+    verified: 'Verified {date}',
+    kind: { HOSPITAL: 'Hospital', HEALTH_CENTRE: 'Health centre', HEALTH_POST: 'Health post', CLINIC: 'Clinic' },
+  },
+  companion: {
+    title: 'AI Health Companion',
+    welcome:
+      'I can explain what your trap caught, guide you when someone feels unwell and follow up on reports. I am an automated guide, not a health worker: I cannot diagnose or prescribe.',
+    privacy: 'Messages are not saved. Only answers to a report follow-up update that report.',
+    placeholder: 'Ask about captures or health…',
+    send: 'Send',
+    starters: [
+      ['explain my captures', 'Explain my captures'],
+      ['has activity changed', 'Has activity changed?'],
+      ['start health assessment', 'Someone feels unwell'],
+      ['follow up', 'Update a health report'],
+    ],
+    failed: 'I could not answer just now. If someone is seriously ill, call 912.',
+    actions: {
+      CALL: 'Call 912',
+      CARE: 'Care Connect',
+      REPORT: 'Add a report',
+      CHECK_IN: 'Check in',
+      CONSENT: 'Review consent',
+      INSIGHTS: 'See captures',
+      DISEASES: 'Learn more',
+      DEVICES: 'Add a trap',
+    },
+  },
+  insights: {
+    today: 'So far today',
+    change: 'Change per trap-day',
+    notEnough: 'Not enough data',
+    coverage: 'Trap-days reported',
+    latest: 'Latest capture',
+    unidentified: 'Species not identified',
+    meaningTitle: 'What this means',
+    meaning:
+      'These are captures from your own traps. They cannot show infection or disease, or every mosquito nearby. Days without data are unknown, not zero.',
+    ask: 'Ask the companion',
+  },
+  notifications: {
+    title: 'Notifications',
+    empty: 'Nothing yet',
+    emptyText: 'Trap activity, connection changes and health reminders appear here while the app is open.',
+    CAPTURES: '{name} recorded {value} captures',
+    FOLLOW_UP: 'Follow-up due: {name}',
+    CHECK_IN: 'Your weekly health check-in is due',
+  },
+  history: {
+    title: 'Operating history',
+    empty: 'No confirmed changes recorded yet',
+    last30: 'Last 30 days',
+    reported: 'Days reported',
+    captures: 'Captures',
+    drops: 'Disconnections',
+    signal: 'Signal',
+    schedules: 'Saved schedule',
+    POWER_ON: '{name} switched on',
+    POWER_OFF: '{name} switched off',
+    MODE_MANUAL: '{name} changed to manual',
+    MODE_AUTOMATIC: '{name} changed to automatic',
+    CONNECTIVITY_ONLINE: '{name} connected',
+    CONNECTIVITY_OFFLINE: '{name} lost connection',
+    SCHEDULE_SYNCED: '{name} saved its schedule',
+  },
+  password: {
+    title: 'Change password',
+    current: 'Current password',
+    next: 'New password (10 characters or more)',
+    confirm: 'Repeat new password',
+    mismatch: 'The passwords do not match',
+    saved: 'Password changed',
+    savedText: 'Your other sessions were signed out.',
+  },
+};
+
+export type HealthText = typeof en;
+
+const fr: HealthText = {
+  ...en,
+  tabs: { companion: 'Assistant', health: 'Santé' },
+  safety: {
+    call: 'Appeler le 912',
+    line: 'Gravement malade ou état qui s’aggrave ? Appelez le 912 ou allez vous faire soigner immédiatement.',
+    english: 'Les informations de santé sont en anglais en attendant une traduction validée.',
+  },
+  consent: {
+    title: 'Vos informations de santé, votre choix',
+    store: 'Enregistrer les informations de santé de mon ménage',
+    storeText: 'Nécessaire pour les déclarations, les bilans et les rappels. Aucun nom ni note. Vous pouvez tout supprimer à tout moment.',
+    share: 'Les partager avec les autorités sanitaires',
+    shareText:
+      'Facultatif. Des totaux par zone, petits nombres masqués. Le personnel autorisé peut aussi voir vos déclarations sous un code aléatoire, sans nom, contact ni piège.',
+    adult: 'Ne déclarez pour d’autres membres du ménage qu’avec leur accord, ou si vous êtes leur parent ou tuteur.',
+  },
+};
+
+const rw: HealthText = {
+  ...en,
+  tabs: { companion: 'Umufasha', health: 'Ubuzima' },
+  safety: {
+    call: 'Hamagara 912',
+    line: 'Urarembye cyangwa urushaho kumererwa nabi? Hamagara 912 cyangwa ujye kwa muganga ubu.',
+    english: 'Amakuru y’ubuzima ari mu Cyongereza kugeza igihe ubusobanuro buzemezwa n’abaganga.',
+  },
+};
+
+const TEXT = { en, fr, rw };
+
+export function useHealthText() {
+  return TEXT[useI18n().lang];
+}

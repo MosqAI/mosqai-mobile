@@ -21,6 +21,7 @@ const en = {
     underDevText: 'This feature is still under development. For now, please operate your trap manually using its own switch.',
   },
   auth: {
+    installTip: 'Tip: open your browser menu (⋮) and tap “Add to Home screen” to use MosqAI Shield like an app.',
     tagline: 'Smarter Monitoring. Healthier Communities.',
     email: 'Email',
     password: 'Password',
@@ -65,6 +66,7 @@ const en = {
     manualBody: "It is in manual mode. Switch it to automatic so the schedule can turn it on and off.",
     openControls: "Open controls",
     goodTitle: "Your traps are on and reporting",
+    reportingTitle: "Your traps are reporting",
     goodBody: "Mosquitoes are most active between 18:00 and 22:00. Keep your traps on through the evening and night.",
     addTitle: "Add your first trap",
     addBody: "Once a trap is paired, you will see what it catches here.",
@@ -131,6 +133,11 @@ const en = {
     emptyText: 'Captures appear here once your devices report.',
   },
   devices: {
+    emptied: "I emptied this trap",
+    emptiedConfirm: "Tap again to confirm",
+    emptiedHint: "Tap after emptying the trap, so the next catch is counted from zero.",
+    emptiedDone: "Done. Counting starts again from zero.",
+    emptiedFailed: "That did not work. Try again.",
     title: 'Devices',
     add: 'Add Device',
     emptyTitle: 'No devices yet',
@@ -147,11 +154,12 @@ const en = {
     settings: 'Device Settings',
   },
   captures: {
+    needsReview: "The AI is not certain. A person should check this picture.",
     title: 'Captures',
     emptyTitle: 'No captures yet',
     emptyText: 'Images appear here after the device photographs its trap.',
     details: 'Capture Details',
-    previewSoon: 'Image preview arrives with cloud storage',
+    previewSoon: "No picture is stored for this record.",
     species: 'Species',
     capturedAt: 'Captured At',
     device: 'Device',
@@ -162,7 +170,7 @@ const en = {
     analysing: 'Analysing…',
     viewAnalysis: 'View Analysis',
     counted: '{count} mosquito(es) counted',
-    speciesSoon: 'Species identification is still under development.',
+    speciesSoon: "The AI counted it but could not tell which kind of mosquito it is.",
   },
   analysis: {
     title: 'Analysis Result',
@@ -180,8 +188,8 @@ const en = {
   species: {
     name: { ANOPHELES: 'Anopheles', AEDES: 'Aedes', CULEX: 'Culex', OTHER: 'Other insects' },
     note: {
-      ANOPHELES: 'Malaria vector',
-      AEDES: 'Dengue & Zika vector',
+      ANOPHELES: 'Some species can carry malaria',
+      AEDES: 'Some species can carry dengue or Zika',
       CULEX: 'Nuisance, filariasis vector',
       OTHER: 'Not a target species',
     },
@@ -256,6 +264,11 @@ const en = {
     },
   },
   add: {
+    stepsTitle: 'How to link your trap',
+    step1: 'Switch your trap on and place it where mosquitoes gather.',
+    step2: 'Find the label on your trap: it shows the Device ID (e.g. MSQ-026) and a pairing code.',
+    step3: 'Tap “Enter code” and type both in. The trap then appears in your Devices.',
+    enterCode: 'Enter code',
     title: 'Add Device',
     manualTitle: 'Manual Setup',
     intro: "Connect your mosquito device to the network and make sure it's on.",

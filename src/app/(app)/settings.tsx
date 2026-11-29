@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import Constants from 'expo-constants';
 import { useNotice } from '@/components/notice';
 import { Linking, Text } from 'react-native';
@@ -18,8 +19,8 @@ export default function SettingsScreen() {
         <LanguagePills full />
       </Card>
       <Card style={{ padding: 0, overflow: 'hidden' }}>
-        <Row icon="bell" label={t.settings.notifications} onPress={() => notice.show({ title: t.settings.notifications, message: t.settings.notificationsText, icon: 'tool' })} />
-        <Row icon="lock" label={t.settings.privacy} onPress={() => notice.show({ title: t.settings.privacy, message: t.settings.privacyText, icon: 'lock' })} />
+        <Row icon="bell" label={t.settings.notifications} onPress={() => router.push('/notifications')} />
+        <Row icon="lock" label={t.settings.privacy} onPress={() => router.push('/health/setup')} />
         <Row icon="info" label={t.settings.about} value={`v${version}`} onPress={() => notice.show({ title: 'MosqAI Shield', message: fmt(t.settings.version, { version }), icon: 'info' })} />
         <Row icon="help-circle" label={t.settings.help} last onPress={() => void Linking.openURL('mailto:support@mosqai.rw')} />
       </Card>

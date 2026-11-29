@@ -22,6 +22,7 @@ const rw: Dict = {
     underDevText: 'Iki gice kiracyakorwaho. Ubu, koresha umutego wawe n’intoki ukoresheje switch yawo.',
   },
   auth: {
+    installTip: 'Inama: fungura menu ya mushakisha (⋮) ukande “Add to Home screen” kugira ngo ukoreshe MosqAI Shield nka porogaramu.',
     tagline: "Igenzura rikoresha ubwenge. Imiryango ifite ubuzima bwiza.",
     email: 'Imeyili',
     password: "Ijambo ry'ibanga",
@@ -66,6 +67,7 @@ const rw: Dict = {
     manualBody: "Kiri ku buryo bw'intoki. Gishyire ku buryo bwikora kugira ngo gahunda igicane ikanakizimya.",
     openControls: "Fungura igenzura",
     goodTitle: "Imitego yawe icanye kandi yohereza amakuru",
+    reportingTitle: "Imitego yawe yohereza amakuru",
     goodBody: "Imibu iba myinshi hagati ya saa 18:00 na 22:00. Komeza imitego yawe icanye nimugoroba na nijoro.",
     addTitle: "Ongeraho umutego wawe wa mbere",
     addBody: "Umutego numara guhuzwa, uzabona hano ibyo ufata.",
@@ -132,6 +134,11 @@ const rw: Dict = {
     emptyText: 'Ibyafashwe bizagaragara hano ibikoresho byawe nibimara kohereza amakuru.',
   },
   devices: {
+    emptied: "Nasukuye uyu mutego",
+    emptiedConfirm: "Kanda nanone wemeze",
+    emptiedHint: "Kanda umaze gusukura umutego, kugira ngo imibu ikurikira ibarwe uhereye kuri zeru.",
+    emptiedDone: "Byakozwe. Kubara byongeye gutangirira kuri zeru.",
+    emptiedFailed: "Ntibyakunze. Ongera ugerageze.",
     title: 'Ibikoresho',
     add: 'Ongeramo',
     emptyTitle: 'Nta gikoresho urafite',
@@ -148,11 +155,12 @@ const rw: Dict = {
     settings: "Igenamiterere ry'igikoresho",
   },
   captures: {
+    needsReview: "AI ntibyizeye neza. Umuntu akwiye kugenzura iyi foto.",
     title: 'Ibyafashwe',
     emptyTitle: 'Nta byafashwe biraboneka',
     emptyText: "Amafoto azagaragara hano igikoresho nikimara gufotora umutego wacyo.",
     details: "Ibisobanuro by'icyafashwe",
-    previewSoon: 'Ifoto izagaragara ububiko bwo kuri murandasi nibumara kuboneka',
+    previewSoon: "Nta foto yabitswe kuri iki cyanditswe.",
     species: 'Ubwoko',
     capturedAt: 'Igihe cyafashwe',
     device: 'Igikoresho',
@@ -163,7 +171,7 @@ const rw: Dict = {
     analysing: 'Kirasesengurwa…',
     viewAnalysis: 'Reba isesengura',
     counted: 'Imibu {count} yabaruwe',
-    speciesSoon: 'Kumenya ubwoko bw’umubu biracyakorwaho.',
+    speciesSoon: "AI yawubaze ariko ntiyashoboye kumenya ubwoko bw’uwo mubu.",
   },
   analysis: {
     title: "Ibyavuye mu isesengura",
@@ -181,8 +189,8 @@ const rw: Dict = {
   species: {
     name: { ANOPHELES: 'Anofele', AEDES: 'Ayedesi', CULEX: 'Kuregisi', OTHER: 'Ibindi byonnyi' },
     note: {
-      ANOPHELES: 'Ikwirakwiza malariya',
-      AEDES: 'Ikwirakwiza dengue na Zika',
+      ANOPHELES: 'Amoko amwe ashobora gukwirakwiza malariya',
+      AEDES: 'Amoko amwe ashobora gukwirakwiza dengue cyangwa Zika',
       CULEX: 'Ibangamira, ikwirakwiza filariyozi',
       OTHER: 'Si imibu igenzurwa',
     },
@@ -257,6 +265,11 @@ const rw: Dict = {
     },
   },
   add: {
+    stepsTitle: 'Uko wahuza umutego wawe',
+    step1: 'Cana umutego wawe uwushyire aho imibu iba.',
+    step2: 'Shaka akarango kari ku mutego: kariho ID y’igikoresho (urugero MSQ-026) n’umubare wo guhuza.',
+    step3: 'Kanda “Andika kode” wandike byombi. Umutego uhita ugaragara mu bikoresho byawe.',
+    enterCode: 'Andika kode',
     title: 'Ongeramo igikoresho',
     manualTitle: 'Gushyiramo n’intoki',
     intro: 'Huza igikoresho cyawe na interineti kandi urebe ko gicanye.',

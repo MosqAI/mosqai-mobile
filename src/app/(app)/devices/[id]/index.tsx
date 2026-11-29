@@ -1,10 +1,12 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { Co2Gauge } from '@/components/co2-gauge';
+import { EmptyTrapButton } from '@/components/empty-trap';
 import { DeviceStatusBadge } from '@/components/device-status';
 import { Logo } from '@/components/logo';
 import { Button, Card, DetailRow, ErrorState, Header, Loading, Screen, text } from '@/components/ui';
 import { useI18n } from '@/i18n';
+import { useHealthText } from '@/i18n/health';
 import { deviceName, devicePlace } from '@/lib/format';
 import { useDevice, useDeviceSyncs } from '@/lib/queries';
 import { colors, fonts, space } from '@/lib/theme';
@@ -26,6 +28,7 @@ function Battery({ pct }: { pct: number | null }) {
 export default function DeviceDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t, f } = useI18n();
+  const history = useHealthText().history;
   const device = useDevice(id);
   const syncs = useDeviceSyncs(id);
   const total = syncs.data?.reduce((a, s) => a + s.captures, 0);
@@ -62,9 +65,11 @@ export default function DeviceDetailsScreen() {
             <DetailRow label={t.devices.capturesRecent} value={<Text style={styles.big}>{total ?? '…'}</Text>} />
             <DetailRow label={t.devices.battery} value={<Battery pct={device.data.batteryPct} />} last />
           </Card>
+          <Button title={history.title} icon="clock" variant="secondary" onPress={() => router.push(`/devices/${id}/history`)} />
           <Card>
             <Co2Gauge pct={device.data.co2LevelPct} />
           </Card>
+          {device.data.type !== 'WEATHER_SENSOR' && <EmptyTrapButton deviceId={id} />}
         </>
       )}
     </Screen>

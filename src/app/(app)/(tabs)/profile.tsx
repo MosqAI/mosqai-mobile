@@ -49,8 +49,8 @@ export default function ProfileScreen() {
 
       <Card style={{ padding: 0, overflow: 'hidden' }}>
         <Row icon="user" label={t.profile.personal} onPress={() => router.push('/profile/edit')} />
-        <Row icon="lock" label={t.profile.changePassword} onPress={() => notice.show({ title: t.profile.changePassword, message: t.profile.changePasswordText, icon: 'tool' })} />
-        <Row icon="bell" label={t.profile.notifications} onPress={() => router.push('/settings')} />
+        <Row icon="lock" label={t.profile.changePassword} onPress={() => router.push('/profile/password')} />
+        <Row icon="bell" label={t.profile.notifications} onPress={() => router.push('/notifications')} />
         <Row icon="help-circle" label={t.profile.help} onPress={() => router.push('/settings')} />
         <Row icon="log-out" label={t.profile.logOut} danger last onPress={confirmSignOut} />
       </Card>

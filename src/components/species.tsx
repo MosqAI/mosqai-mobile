@@ -1,5 +1,5 @@
 import { Icon } from '@/components/icon';
-import { StyleSheet, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import { useI18n } from '@/i18n';
 import { colors } from '@/lib/theme';
 import type { Species, SpeciesRisk } from '@/lib/types';
@@ -25,14 +25,13 @@ const tint: Record<Species, string> = {
   OTHER: colors.textFaint,
 };
 
-/**
- * Stand-in for the capture photo until images are served from storage:
- * the backend returns imageUrl: null for now.
- */
-export function CaptureThumb({ species, size = 64 }: { species: Species | null; size?: number }) {
+/** The trap picture, or a placeholder for demonstration rows that have none. */
+export function CaptureThumb({ species, size = 64, uri }: { species: Species | null; size?: number; uri?: string | null }) {
   const color = species ? tint[species] : colors.textFaint;
+  const shape = { width: size, height: size, borderRadius: size / 2 };
+  if (uri) return <Image source={{ uri }} style={[styles.thumb, shape]} resizeMode="cover" accessibilityIgnoresInvertColors />;
   return (
-    <View style={[styles.thumb, { width: size, height: size, borderRadius: size / 2 }]}>
+    <View style={[styles.thumb, shape]}>
       <Icon name="aperture" size={size * 0.42} color={color} />
     </View>
   );

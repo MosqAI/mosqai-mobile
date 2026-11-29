@@ -55,7 +55,7 @@ export default function CaptureDetailScreen() {
                 <Text style={styles.species}>
                   {analysis && !analysis.species ? t.captures.speciesSoon : speciesName(analysis?.species ?? null)}
                 </Text>
-                <RiskBadge risk={analysis?.risk ?? null} />
+                <RiskBadge risk={analysis?.risk ?? (analysis ? 'UNKNOWN' : null)} />
               </View>
             </Field>
             <View style={styles.divider} />
@@ -75,6 +75,7 @@ export default function CaptureDetailScreen() {
                     ? fmt(t.captures.counted, { count: analysis.mosquitoes })
                     : t.captures.notAnalysed}
               </Text>
+              {analysis?.needsReview && <Text style={text.muted}>{t.captures.needsReview}</Text>}
             </Field>
           </Card>
         </>

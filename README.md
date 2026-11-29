@@ -25,10 +25,10 @@ pnpm start                       # Expo dev server; press w for web, or scan wit
 ```
 
 On a physical phone, set `EXPO_PUBLIC_API_URL` to your computer's LAN address
-(e.g. `http://192.168.1.20:3000`), not `localhost`. For the web build, add
+(e.g. `http://192.168.1.20:4000`), not `localhost`. For the web build, add
 `http://localhost:8081` to the backend's `CORS_ORIGINS`.
 
-Dev login: `owner@example.com` / `MosqAI-dev-2026` (owns MSQ-001 and MSQ-002).
+Dev login: `owner@mosqai.rw` / `mosqai2026` (owns MSQ-001 and MSQ-002).
 Pair another seeded device from **Add Device → Manual Setup** with e.g. `MSQ-026` /
 `PAIR-026`.
 
@@ -42,8 +42,11 @@ Profile, Settings, Add Device, plus a branded splash while the session restores.
   "Waiting for device" until the ack arrives, then Confirmed / Failed /
   Unconfirmed (timed out).
 - Days with no reporting device are drawn as gaps marked "?", never as zero.
-- Not yet: capture photos (the backend returns `imageUrl: null` until storage
-  lands), QR scanning for pairing (needs `expo-camera` and a development build),
+- Owners see only their own devices: today's counts, trap pictures and
+  notifications refresh every 30 s. A new owner pairs the device with the id and
+  pairing code from the label; after emptying a trap they tap **I emptied this
+  trap**.
+- Not yet: QR scanning for pairing (needs `expo-camera` and a development build),
   push notifications, password reset and change.
 
 ## Environment variables

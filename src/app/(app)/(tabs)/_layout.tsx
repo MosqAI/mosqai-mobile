@@ -2,6 +2,7 @@ import { Icon } from '@/components/icon';
 import { Tabs } from 'expo-router/js-tabs';
 import type { ColorValue } from 'react-native';
 import { useI18n } from '@/i18n';
+import { useHealthText } from '@/i18n/health';
 import { colors, fonts } from '@/lib/theme';
 
 import type { IconName } from '@/components/icon';
@@ -16,21 +17,22 @@ function icon(name: IconName) {
   };
 }
 
-// Floating frosted tab bar: Dashboard, Reports, Devices, Profile.
+// Floating frosted tab bar. Profile keeps its route and opens from the Home header.
 export default function TabLayout() {
   const { t } = useI18n();
+  const h = useHealthText();
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.brand,
         tabBarInactiveTintColor: colors.textFaint,
-        tabBarLabelStyle: { fontSize: 11, fontFamily: fonts.semibold, fontWeight: '600' },
+        tabBarLabelStyle: { fontSize: 10, fontFamily: fonts.semibold, fontWeight: '600' },
         tabBarItemStyle: { paddingTop: 6 },
         tabBarStyle: {
           position: 'absolute',
-          left: 16,
-          right: 16,
+          left: 12,
+          right: 12,
           bottom: 16,
           height: 68,
           paddingBottom: 8,
@@ -50,8 +52,10 @@ export default function TabLayout() {
     >
       <Tabs.Screen name="index" options={{ title: t.tabs.dashboard, tabBarIcon: icon('home') }} />
       <Tabs.Screen name="reports" options={{ title: t.tabs.reports, tabBarIcon: icon('bar-chart-2') }} />
+      <Tabs.Screen name="companion" options={{ title: h.tabs.companion, tabBarIcon: icon('message') }} />
+      <Tabs.Screen name="health" options={{ title: h.tabs.health, tabBarIcon: icon('heart') }} />
       <Tabs.Screen name="devices" options={{ title: t.tabs.devices, tabBarIcon: icon('cpu') }} />
-      <Tabs.Screen name="profile" options={{ title: t.tabs.profile, tabBarIcon: icon('user') }} />
+      <Tabs.Screen name="profile" options={{ title: t.tabs.profile, href: null }} />
     </Tabs>
   );
 }
