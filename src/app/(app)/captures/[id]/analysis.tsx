@@ -1,6 +1,6 @@
 import { Icon } from '@/components/icon';
 import { router, useLocalSearchParams } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { CaptureThumb, RiskBadge, useSpeciesName } from '@/components/species';
 import { Button, Card, ErrorState, Header, Loading, Screen, text } from '@/components/ui';
 import { fmt, useI18n } from '@/i18n';
@@ -27,18 +27,23 @@ export default function AnalysisScreen() {
         </Card>
       ) : (
         <>
-          <View style={styles.visual}>
-            <CaptureThumb species={analysis.species} size={100} />
-            {/* AI bounding-box accent */}
-            <View style={styles.box} />
-          </View>
+          {data.imageUrl ? (
+            <Image source={{ uri: data.imageUrl }} style={styles.photo} resizeMode="cover" accessibilityIgnoresInvertColors />
+          ) : (
+            <View style={styles.visual}>
+              <CaptureThumb species={analysis.species} size={100} />
+              {/* AI bounding-box accent */}
+              <View style={styles.box} />
+            </View>
+          )}
 
           <Card style={{ gap: space(2) }}>
             <View style={styles.row}>
               <Text style={styles.species}>{speciesName(analysis.species)}</Text>
-              <RiskBadge risk={analysis.risk} />
+              <RiskBadge risk={analysis.risk ?? 'UNKNOWN'} />
             </View>
             {analysis.species && <Text style={text.muted}>{t.species.note[analysis.species]}</Text>}
+            {analysis.needsReview && <Text style={text.muted}>{t.captures.needsReview}</Text>}
           </Card>
 
           {analysis.species ? (
@@ -55,7 +60,7 @@ export default function AnalysisScreen() {
               </Text>
             </Card>
             ) : (
-            // Count-only model: a total, no species or confidence yet
+            // No species identified: show the count and say so
             <Card style={{ gap: space(2) }}>
               <Text style={styles.confidence}>{fmt(t.captures.counted, { count: analysis.mosquitoes })}</Text>
               <Text style={text.muted}>{t.captures.speciesSoon}</Text>
@@ -81,6 +86,7 @@ export default function AnalysisScreen() {
 }
 
 const styles = StyleSheet.create({
+  photo: { width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg, backgroundColor: colors.neutralSoft },
   visual: {
     alignItems: 'center',
     justifyContent: 'center',

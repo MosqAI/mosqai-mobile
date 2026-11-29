@@ -1,11 +1,13 @@
 import { router } from 'expo-router';
 import { ActivityIndicator, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+import { DemoNote } from '@/components/health';
 import { Co2Gauge } from '@/components/co2-gauge';
 import { Icon, type IconName } from '@/components/icon';
 import { Recommendations } from '@/components/recommendations';
 import { Card, ErrorState, GlassIconButton, Header, Loading, Screen, text } from '@/components/ui';
 import { fmt, useI18n } from '@/i18n';
 import { useAuth } from '@/lib/auth';
+import { useInsights, useNotifications } from '@/lib/health';
 import { deviceName, devicePlace } from '@/lib/format';
 import { nextRule } from '@/lib/schedule';
 import { HARDWARE_CONTROL } from '@/lib/features';
@@ -84,6 +86,8 @@ export default function HomeScreen() {
   const devices = useDevices();
   const overview = useOverview(7);
   const powerAll = useSetPowerAll();
+  const insights = useInsights(7);
+  const notifications = useNotifications();
   const hour = f.hour();
   const greeting = hour < 12 ? t.dashboard.morning : hour < 18 ? t.dashboard.afternoon : t.dashboard.evening;
 
@@ -98,9 +102,25 @@ export default function HomeScreen() {
       onRefresh={() => {
         void devices.refetch();
         void overview.refetch();
+        void insights.refetch();
+        void notifications.refetch();
       }}
       refreshing={devices.isRefetching}
-      header={<Header right={<GlassIconButton icon="bell" label={t.dashboard.notifications} onPress={() => router.push('/settings')} dot />} />}
+      header={
+        <Header
+          right={
+            <>
+              <GlassIconButton
+                icon="bell"
+                label={t.profile.notifications}
+                onPress={() => router.push('/notifications')}
+                dot={(notifications.data?.unread ?? 0) > 0}
+              />
+              <GlassIconButton icon="user" label={t.profile.title} onPress={() => router.push('/profile')} />
+            </>
+          }
+        />
+      }
     >
       <View>
         <Text style={text.h1}>{fmt(greeting, { name: user?.name.split(' ')[0] ?? '' })}</Text>
@@ -112,6 +132,8 @@ export default function HomeScreen() {
           </Pressable>
         )}
       </View>
+
+      <DemoNote show={insights.data?.isDemo} />
 
       <View style={{ gap: space(3) }}>
         <Text style={text.h2}>{h.quick}</Text>

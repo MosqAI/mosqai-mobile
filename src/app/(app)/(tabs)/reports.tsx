@@ -1,8 +1,14 @@
+import { router } from 'expo-router';
+import { DemoNote } from '@/components/health';
+import { TrendChart } from '@/components/trend-chart';
 import { Icon } from '@/components/icon';
 import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import { Badge, Card, EmptyState, ErrorState, Header, Loading, Pills, Screen, text } from '@/components/ui';
+import { Badge, Button, Card, DetailRow, EmptyState, ErrorState, Header, Loading, Pills, Screen, text } from '@/components/ui';
 import { fmt, useI18n } from '@/i18n';
+import { useHealthText } from '@/i18n/health';
+import { formatChange } from '@/lib/format';
+import { useInsights } from '@/lib/health';
 import { useReport } from '@/lib/queries';
 import { colors, fonts, radius, space } from '@/lib/theme';
 import type { SpeciesRisk } from '@/lib/types';
@@ -11,12 +17,21 @@ const riskTone = { HIGH: 'danger', MEDIUM: 'warning', UNKNOWN: 'neutral' } as co
 const barColor: Record<SpeciesRisk, string> = { HIGH: colors.danger, MEDIUM: colors.violet, UNKNOWN: colors.textFaint };
 
 export default function ReportsScreen() {
-  const { t } = useI18n();
+  const { t, f } = useI18n();
+  const h = useHealthText().insights;
   const [days, setDays] = useState(7);
   const { data, error, isLoading, refetch, isRefetching } = useReport(days);
+  const insights = useInsights(days);
+  const i = insights.data;
 
   return (
-    <Screen tab onRefresh={refetch} refreshing={isRefetching} header={<Header />}>
+    <Screen
+      tab
+      onRefresh={() => {
+        void refetch();
+        void insights.refetch();
+      }}
+      refreshing={isRefetching} header={<Header />}>
       <Text style={text.h1}>{t.reports.title}</Text>
       <Pills options={[7, 30, 90].map((d) => ({ value: d, label: fmt(t.reports.days, { days: d }) }))} value={days} onChange={setDays} />
 
@@ -36,6 +51,17 @@ export default function ReportsScreen() {
               <Text style={text.faint}>{fmt(t.reports.totalSub, { days: data.days })}</Text>
             </View>
           </Card>
+
+          <DemoNote show={i?.isDemo} />
+          {i && (
+            <Card>
+              <TrendChart data={i.daily} />
+              <DetailRow label={h.today} value={i.today ?? h.notEnough} />
+              <DetailRow label={h.change} value={formatChange(i.change) ?? h.notEnough} />
+              <DetailRow label={h.coverage} value={`${Math.round(i.coverage * 100)}%`} />
+              <DetailRow label={h.latest} value={i.latest ? f.dateTime(i.latest.capturedAt) : h.notEnough} last />
+            </Card>
+          )}
 
           <Text style={text.h2}>{t.reports.breakdown}</Text>
           {data.total === 0 ? (
@@ -64,6 +90,16 @@ export default function ReportsScreen() {
               );
             })
           )}
+          {data.unidentified > 0 && (
+            <Card>
+              <DetailRow label={h.unidentified} value={data.unidentified} last />
+            </Card>
+          )}
+          <Card style={{ gap: space(2) }}>
+            <Text style={text.h2}>{h.meaningTitle}</Text>
+            <Text style={text.muted}>{h.meaning}</Text>
+            <Button size="sm" variant="secondary" title={h.ask} onPress={() => router.push('/companion')} />
+          </Card>
         </>
       )}
     </Screen>

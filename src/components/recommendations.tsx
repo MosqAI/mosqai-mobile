@@ -5,6 +5,8 @@ import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { fmt, useI18n } from '@/i18n';
 import { CO2_LOW_PCT } from '@/lib/distribution';
+import { useNotice } from '@/components/notice';
+import { HARDWARE_CONTROL } from '@/lib/features';
 import { deviceName } from '@/lib/format';
 import { useCommands, useDevices, useScheduleMutations, useSchedules, useSendCommand } from '@/lib/queries';
 import { colors, fonts, space } from '@/lib/theme';
@@ -63,6 +65,7 @@ function DeviceAdvice({ device, last }: { device: Device; last: boolean }) {
   const commands = useCommands(device.id);
   const send = useSendCommand(device.id);
   const sched = useScheduleMutations(device.id);
+  const { underDevelopment } = useNotice();
   const name = deviceName(device);
 
   const powerCmd = commands.data?.find((c) => c.type === 'SET_POWER');
@@ -112,7 +115,8 @@ function DeviceAdvice({ device, last }: { device: Device; last: boolean }) {
       />
     );
 
-  if (!hasSchedule)
+  // A camera-only trap never confirms a power state and cannot follow a schedule.
+  if (!hasSchedule && power !== null)
     return (
       <Item
         icon="clock"
@@ -127,6 +131,7 @@ function DeviceAdvice({ device, last }: { device: Device; last: boolean }) {
             icon="moon"
             loading={sched.create.isPending}
             onPress={async () => {
+              if (!HARDWARE_CONTROL) return underDevelopment();
               await sched.create.mutateAsync({ action: 'ON', time: '18:00', days: [], enabled: true });
               await sched.create.mutateAsync({ action: 'OFF', time: '06:00', days: [], enabled: true });
             }}
@@ -188,16 +193,18 @@ export function Recommendations() {
           {ordered.map((d, i) => (
             <DeviceAdvice key={d.id} device={d} last={i === ordered.length - 1 && list.some(needsAttention)} />
           ))}
-          {!list.some(needsAttention) && <AllGood />}
+          {!list.some(needsAttention) && <AllGood confirmedOn={list.every((d) => d.confirmedState.power === true)} />}
         </>
       )}
     </Card>
   );
 }
 
-function AllGood() {
+/** Says the traps are on only when every one of them confirmed it. */
+function AllGood({ confirmedOn }: { confirmedOn: boolean }) {
   const { t } = useI18n();
-  return <Item icon="check" tone="success" title={t.advice.goodTitle} body={t.advice.goodBody} last />;
+  const title = confirmedOn ? t.advice.goodTitle : t.advice.reportingTitle;
+  return <Item icon="check" tone="success" title={title} body={t.advice.goodBody} last />;
 }
 
 const styles = StyleSheet.create({

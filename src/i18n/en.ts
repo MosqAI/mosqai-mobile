@@ -66,6 +66,7 @@ const en = {
     manualBody: "It is in manual mode. Switch it to automatic so the schedule can turn it on and off.",
     openControls: "Open controls",
     goodTitle: "Your traps are on and reporting",
+    reportingTitle: "Your traps are reporting",
     goodBody: "Mosquitoes are most active between 18:00 and 22:00. Keep your traps on through the evening and night.",
     addTitle: "Add your first trap",
     addBody: "Once a trap is paired, you will see what it catches here.",
@@ -132,6 +133,11 @@ const en = {
     emptyText: 'Captures appear here once your devices report.',
   },
   devices: {
+    emptied: "I emptied this trap",
+    emptiedConfirm: "Tap again to confirm",
+    emptiedHint: "Tap after emptying the trap, so the next catch is counted from zero.",
+    emptiedDone: "Done. Counting starts again from zero.",
+    emptiedFailed: "That did not work. Try again.",
     title: 'Devices',
     add: 'Add Device',
     emptyTitle: 'No devices yet',
@@ -148,11 +154,12 @@ const en = {
     settings: 'Device Settings',
   },
   captures: {
+    needsReview: "The AI is not certain. A person should check this picture.",
     title: 'Captures',
     emptyTitle: 'No captures yet',
     emptyText: 'Images appear here after the device photographs its trap.',
     details: 'Capture Details',
-    previewSoon: 'Image preview arrives with cloud storage',
+    previewSoon: "No picture is stored for this record.",
     species: 'Species',
     capturedAt: 'Captured At',
     device: 'Device',
@@ -163,7 +170,7 @@ const en = {
     analysing: 'Analysing…',
     viewAnalysis: 'View Analysis',
     counted: '{count} mosquito(es) counted',
-    speciesSoon: 'Species identification is still under development.',
+    speciesSoon: "The AI counted it but could not tell which kind of mosquito it is.",
   },
   analysis: {
     title: 'Analysis Result',
@@ -181,8 +188,8 @@ const en = {
   species: {
     name: { ANOPHELES: 'Anopheles', AEDES: 'Aedes', CULEX: 'Culex', OTHER: 'Other insects' },
     note: {
-      ANOPHELES: 'Malaria vector',
-      AEDES: 'Dengue & Zika vector',
+      ANOPHELES: 'Some species can carry malaria',
+      AEDES: 'Some species can carry dengue or Zika',
       CULEX: 'Nuisance, filariasis vector',
       OTHER: 'Not a target species',
     },

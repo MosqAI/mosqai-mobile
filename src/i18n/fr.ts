@@ -66,6 +66,7 @@ const fr: Dict = {
     manualBody: "Il est en mode manuel. Passez-le en automatique pour que le programme l'allume et l'éteigne.",
     openControls: "Ouvrir les commandes",
     goodTitle: "Vos pièges sont allumés et envoient des données",
+    reportingTitle: "Vos pièges envoient des données",
     goodBody: "Les moustiques sont les plus actifs entre 18:00 et 22:00. Gardez vos pièges allumés le soir et la nuit.",
     addTitle: "Ajoutez votre premier piège",
     addBody: "Une fois le piège associé, vous verrez ici ce qu'il capture.",
@@ -132,6 +133,11 @@ const fr: Dict = {
     emptyText: 'Les captures apparaissent dès que vos appareils transmettent.',
   },
   devices: {
+    emptied: "J’ai vidé ce piège",
+    emptiedConfirm: "Touchez encore pour confirmer",
+    emptiedHint: "Touchez après avoir vidé le piège, pour que la prochaine capture soit comptée à partir de zéro.",
+    emptiedDone: "C’est fait. Le comptage repart de zéro.",
+    emptiedFailed: "Cela n’a pas fonctionné. Réessayez.",
     title: 'Appareils',
     add: 'Ajouter',
     emptyTitle: 'Aucun appareil',
@@ -148,11 +154,12 @@ const fr: Dict = {
     settings: "Réglages de l'appareil",
   },
   captures: {
+    needsReview: "L’IA n’est pas certaine. Une personne devrait vérifier cette photo.",
     title: 'Captures',
     emptyTitle: 'Aucune capture',
     emptyText: "Les images apparaissent après que l'appareil a photographié son piège.",
     details: 'Détails de la capture',
-    previewSoon: "L'aperçu arrivera avec le stockage en ligne",
+    previewSoon: "Aucune photo n’est enregistrée pour cette entrée.",
     species: 'Espèce',
     capturedAt: 'Capturé le',
     device: 'Appareil',
@@ -163,7 +170,7 @@ const fr: Dict = {
     analysing: 'Analyse…',
     viewAnalysis: "Voir l'analyse",
     counted: '{count} moustique(s) compté(s)',
-    speciesSoon: "L’identification de l’espèce est encore en cours de développement.",
+    speciesSoon: "L’IA l’a compté mais n’a pas pu dire de quel moustique il s’agit.",
   },
   analysis: {
     title: "Résultat d'analyse",
@@ -181,8 +188,8 @@ const fr: Dict = {
   species: {
     name: { ANOPHELES: 'Anophèle', AEDES: 'Aedes', CULEX: 'Culex', OTHER: 'Autres insectes' },
     note: {
-      ANOPHELES: 'Vecteur du paludisme',
-      AEDES: 'Vecteur de la dengue et du Zika',
+      ANOPHELES: 'Certaines espèces peuvent transmettre le paludisme',
+      AEDES: 'Certaines espèces peuvent transmettre la dengue ou le Zika',
       CULEX: 'Nuisance, vecteur de filariose',
       OTHER: 'Espèce non ciblée',
     },

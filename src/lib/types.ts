@@ -34,6 +34,7 @@ export interface Device {
   co2LevelPct: number | null;
   lat: number;
   lng: number;
+  isDemo?: boolean;
   lastSeenAt: string | null;
   firmware: string | null;
   /** Only what the device itself confirmed. */
@@ -66,6 +67,8 @@ export interface Overview {
 export interface SpeciesReport {
   days: number;
   total: number;
+  /** Counted by a count-only model, included in total. */
+  unidentified: number;
   species: { species: Species; count: number; risk: SpeciesRisk }[];
 }
 
@@ -75,8 +78,12 @@ export interface CaptureSummary {
   species: Species | null;
   risk: SpeciesRisk | null;
   confidence: number | null;
-  /** Total counted; set even when the model reports no species. null = not analysed. */
+  /** Total counted; set even when no species is identified. null = not analysed. */
   mosquitoes: number | null;
+  /** The AI asked for a person to check this one. */
+  needsReview: boolean;
+  /** Temporary link to the picture; null for demonstration rows. */
+  imageUrl: string | null;
 }
 
 export interface CaptureDetail {
@@ -91,6 +98,7 @@ export interface CaptureDetail {
     risk: SpeciesRisk | null;
     confidence: number | null;
     mosquitoes: number;
+    needsReview: boolean;
     detections: { species: Species; confidence: number; bbox: number[] }[];
   } | null;
 }

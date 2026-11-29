@@ -4,19 +4,33 @@ import { api } from './api';
 import { HARDWARE_CONTROL } from './features';
 import type { CaptureDetail, CaptureSummary, Command, Device, DeviceSync, Overview, ScheduleRule, SpeciesReport, User } from './types';
 
-export const useOverview = (days = 7) => useQuery({ queryKey: ['overview', days], queryFn: () => api<Overview>(`/me/overview?days=${days}`) });
+/** How often screens ask for new trap results while open. */
+const LIVE_MS = 30_000;
 
-export const useReport = (days: number) => useQuery({ queryKey: ['report', days], queryFn: () => api<SpeciesReport>(`/me/report?days=${days}`) });
+export const useOverview = (days = 7) =>
+  useQuery({ queryKey: ['overview', days], queryFn: () => api<Overview>(`/me/overview?days=${days}`), refetchInterval: LIVE_MS });
 
-export const useDevices = () => useQuery({ queryKey: ['devices'], queryFn: () => api<Device[]>('/devices') });
+export const useReport = (days: number) =>
+  useQuery({ queryKey: ['report', days], queryFn: () => api<SpeciesReport>(`/me/report?days=${days}`), refetchInterval: LIVE_MS });
 
-export const useDevice = (id: string) => useQuery({ queryKey: ['devices', id], queryFn: () => api<Device>(`/devices/${id}`) });
+export const useDevices = () => useQuery({ queryKey: ['devices'], queryFn: () => api<Device[]>('/devices'), refetchInterval: LIVE_MS });
+
+export const useDevice = (id: string) =>
+  useQuery({ queryKey: ['devices', id], queryFn: () => api<Device>(`/devices/${id}`), refetchInterval: LIVE_MS });
 
 export const useDeviceSyncs = (id: string) =>
   useQuery({ queryKey: ['devices', id, 'syncs'], queryFn: () => api<DeviceSync[]>(`/devices/${id}/syncs`) });
 
 export const useCaptures = (deviceId: string) =>
-  useQuery({ queryKey: ['devices', deviceId, 'captures'], queryFn: () => api<CaptureSummary[]>(`/devices/${deviceId}/captures`) });
+  useQuery({
+    queryKey: ['devices', deviceId, 'captures'],
+    queryFn: () => api<CaptureSummary[]>(`/devices/${deviceId}/captures`),
+    refetchInterval: LIVE_MS,
+  });
+
+/** Tells the backend the trap was emptied, so the next catch is counted from zero. */
+export const useResetChamber = (deviceId: string) =>
+  useMutation({ mutationFn: () => api<{ total: number }>(`/devices/${deviceId}/reset-chamber`, { method: 'POST' }) });
 
 export const useCapture = (id: string) => useQuery({ queryKey: ['captures', id], queryFn: () => api<CaptureDetail>(`/captures/${id}`) });
 
@@ -46,7 +60,7 @@ export function useClaimDevice() {
   return useMutation({
     mutationFn: (input: { deviceId: string; pairingCode: string; nickname?: string; placement?: string }) =>
       api<Device>('/devices/claim', { method: 'POST', json: input }),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['devices'] }),
+    onSuccess: () => qc.invalidateQueries(),
   });
 }
 

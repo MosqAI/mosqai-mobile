@@ -26,13 +26,14 @@ export default function CapturesScreen() {
           <Link key={item.id} href={`/captures/${item.id}`} asChild>
             <Pressable accessibilityRole="button">
               <Card style={styles.item}>
-                <CaptureThumb species={item.species} size={56} />
+                <CaptureThumb species={item.species} size={56} uri={item.imageUrl} />
                 <View style={{ flex: 1, gap: space(1.5) }}>
                   <Text style={styles.name}>
                     {/* Count-only results have a total but no species yet */}
                     {!item.species && item.mosquitoes !== null ? fmt(t.captures.counted, { count: item.mosquitoes }) : speciesName(item.species)}
                   </Text>
-                  <RiskBadge risk={item.risk} />
+                  {/* Analysed but unidentified is an unknown risk, not a picture still being analysed */}
+                  <RiskBadge risk={item.risk ?? (item.mosquitoes === null ? null : 'UNKNOWN')} />
                   <Text style={text.faint}>{f.dateTime(item.capturedAt)}</Text>
                 </View>
                 <Icon name="chevron-right" size={18} color={colors.textFaint} />

@@ -14,6 +14,7 @@ interface AuthContextValue {
   signIn(email: string, password: string): Promise<void>;
   signUp(input: { name: string; email: string; phone?: string; password: string; language?: string }): Promise<void>;
   signOut(): Promise<void>;
+  changePassword(currentPassword: string, newPassword: string): Promise<void>;
   setUser(user: User): void;
 }
 
@@ -56,6 +57,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const refreshToken = sessionRef.current?.refreshToken;
         persist(null);
         if (refreshToken) await api('/auth/logout', { method: 'POST', json: { refreshToken } }).catch(() => {});
+      },
+      changePassword: async (currentPassword, newPassword) => {
+        persist(await api<Session>('/auth/change-password', { method: 'POST', json: { currentPassword, newPassword } }));
       },
       setUser: (user) => sessionRef.current && persist({ ...sessionRef.current, user }),
     }),
